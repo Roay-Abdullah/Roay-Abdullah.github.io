@@ -21,7 +21,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid #a5c244; outline-offset: 3px; }
 
 /* Heavy expanded and heavy regular cuts of Archivo */
-.hero h1, .about-title, .panel-title h2, .offers-title, .card-title, .pitch-head, .projects-intro h2, .xp h2 {
+.hero h1, .about-title, .panel-title h2, .offers-title, .card-title, .pitch-head, .projects-intro h2, .xp h2, .xp h3 {
   font-family: var(--display); font-weight: 900; font-stretch: 125%; letter-spacing: -0.015em;
 }
 .about-text, .card-number, .p-number, .p-title, .contact-link span, .rail b, .mk strong, .mk-stat b, .xp-card strong {
@@ -289,6 +289,10 @@ html.lenis, html.lenis body { height: auto; }
 .xp-inner { position: relative; width: min(1320px, 92%); }
 .xp h2 { font-size: clamp(30px, min(5.4vw, 9.5vh), 88px); line-height: 1; margin-bottom: min(32px, 3.4vh); }
 .xp ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: min(16px, 1.7vh); }
+.xp-groups { display: flex; gap: min(40px, 2.6vw); margin-top: min(24px, 2.2vh); }
+.xp-group { flex: var(--n) 1 0; display: flex; flex-direction: column; }
+.xp-group h3 { margin-bottom: min(12px, 1.2vh); font-size: clamp(15px, min(1.7vw, 3vh), 26px); line-height: 1.1; }
+.xp-group ol { flex: 1; grid-template-columns: repeat(var(--n), 1fr); }
 .xp-card { display: flex; flex-direction: column; gap: .45em; padding: min(18px, 1.9vh) min(18px, 1.4vw); border-radius: 18px; background: rgba(5,20,28,.34); border: 1px solid rgba(255,255,255,.16); font-size: clamp(12px, min(1vw, 1.95vh), 15px); }
 .xp-card small { font-size: .78em; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: #bfe6f5; }
 .xp-card strong { font-size: 1.35em; font-stretch: 100%; line-height: 1.15; }
@@ -390,9 +394,9 @@ html.lenis, html.lenis body { height: auto; }
 .rail > div { position: absolute; left: 24px; top: 50%; translate: -44px -50%; transition: translate .5s ease-out; }
 .rail:hover > div, .rail:focus-within > div { translate: 0 -50%; }
 .rail p { margin-bottom: 8px; font-size: 10px; text-transform: uppercase; letter-spacing: .22em; color: color-mix(in srgb, var(--fg) 55%, transparent); }
-.rail ul { display: flex; flex-direction: column; gap: 7px; }
+.rail ul { display: flex; flex-direction: column; gap: min(7px, .8vh); }
 .rail button { display: flex; align-items: center; gap: 10px; }
-.rail b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-size: 11px; color: var(--fg); border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: color-mix(in srgb, var(--fg) 6%, transparent); opacity: .6; transition: all .3s; }
+.rail b { display: grid; place-items: center; width: min(34px, 5vh); height: min(34px, 5vh); border-radius: 50%; font-size: 11px; color: var(--fg); border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); background: color-mix(in srgb, var(--fg) 6%, transparent); opacity: .6; transition: all .3s; }
 .rail button:hover b { opacity: 1; }
 .rail b.on { opacity: 1; scale: 1.1; color: #111; background: var(--accent); border-color: var(--accent); box-shadow: 0 8px 22px color-mix(in srgb, var(--accent) 45%, transparent); }
 .rail span { max-width: 0; overflow: hidden; white-space: nowrap; padding: 4px 0; border-radius: 6px; background: #000; color: #fff; font-size: 11px; text-transform: uppercase; letter-spacing: .14em; opacity: 0; transition: all .3s; }
@@ -436,6 +440,8 @@ html.snap { scroll-snap-type: y proximity; }
 [data-mode='flat'] .xp { position: relative; padding: 80px 0 56px; }
 [data-mode='flat'] .xp h2 { font-size: clamp(30px, 8vw, 80px); }
 [data-mode='flat'] .xp ol { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+[data-mode='flat'] .xp-groups { flex-direction: column; gap: 32px; margin-top: 32px; }
+[data-mode='flat'] .xp-group h3 { margin-bottom: 12px; font-size: clamp(22px, 5.5vw, 36px); }
 [data-mode='flat'] .xp-card { padding: 16px; font-size: 14px; }
 [data-mode='flat'] .contact-screen { background: #000; }
 [data-mode='flat'] .footer { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 100vh; min-height: 100svh; }

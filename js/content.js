@@ -22,7 +22,7 @@
     about: {
       heading: 'About Me',
       text:
-        "Your code works on your machine. I make it work everywhere. I'm Roy Abdullah, a Computer Science student at FAST NUCES '28 working toward DevSecOps. I containerize apps, wire up CI/CD, run them on Kubernetes and AWS, and mentor students along the way.",
+        "Your code works on your machine. I make it work everywhere. I'm Roy Abdullah, a DevOps and cloud engineer, Co-Founder & CTO of Repofolio and a CS student at FAST NUCES '28. I build CI/CD pipelines, AWS infrastructure and Kubernetes deployments that actually run.",
     },
 
     offerings: {
@@ -57,7 +57,7 @@
           sub: "I don't bolt security on at the end. I build it in.",
           emphasis: 'build it in',
           strong: ['"Only ', 'port 80', ' faces the internet. The API port stays closed and SSH is limited to specific IPs." From my AWS setup'],
-          note: 'Does your app work, but nobody has checked how it is locked down? That is the part I enjoy. Cybersecurity intern turned DevOps engineer, heading for DevSecOps.',
+          note: 'Does your app work, but nobody has checked how it is locked down? That is the part I enjoy. Cybersecurity intern turned DevOps engineer, building security into every pipeline on the way to DevSecOps.',
         },
       ],
     },
@@ -68,6 +68,36 @@
     },
 
     projects: [
+      {
+        title: 'Repofolio',
+        url: 'repofolio.com',
+        bg: '#FBF6EA', accent: '#1F3FBF', fg: '#111111', text: '#111111', mesh: '#1F3FBF',
+        description: "A live AI career platform I co-founded and run as CTO. It turns a developer's GitHub repositories into proof of skill.",
+        listLabel: 'What I own',
+        bullets: [
+          'GitHub Actions pipelines that take every change from commit to production',
+          'Product quality and testing across the [scanner, job matching and interviews](4) and [CV builder](2)',
+          'An AI that is [checked against your own work](3), so invented numbers or tools get removed',
+          '60+ developers signed up and 450+ repositories analysed so far',
+        ],
+        link: { label: 'Live site', href: 'https://www.repofolio.com/' },
+        tech: ['GitHub Actions', 'CI/CD', 'Testing', 'AI'],
+        slides: [
+          img('repofolio-home', 'Repofolio home page: Your code is your CV'),
+          img('repofolio-templates', 'Repofolio CV templates'),
+          img('repofolio-check', 'Repofolio rejecting an AI suggestion that is not backed by the CV'),
+          {
+            type: 'flow', title: 'From repositories to a job',
+            steps: [
+              ['Connect GitHub', 'read-only access'],
+              ['Scan the code', 'skills with evidence'],
+              ['Tailor the CV', 'ATS-scored for each job'],
+              ['Match jobs', 'roles that fit'],
+              ['Mock interview', 'AI, voice and camera'],
+            ],
+          },
+        ],
+      },
       {
         title: '3-Tier CI/CD',
         url: 'github.com/…/Three-Tier-App',
@@ -130,14 +160,138 @@
         ],
       },
       {
+        title: 'GCP to AKS',
+        url: 'Azure migration architecture',
+        bg: '#0B1B33', accent: '#4FB3FF', fg: '#ffffff', text: '#ffffff', mesh: '#4FB3FF',
+        description: "The target Azure architecture for moving a client's transportation management system off a GCP-based design. Done at Digitalsofts with two contributors.",
+        listLabel: 'Worked on',
+        bullets: [
+          '[Three isolated environments](2), with staging and UAT private and production behind Front Door and a WAF',
+          'The monorepo split into [7 containers](1) that scale separately',
+          '[Zone-redundant PostgreSQL, Key Vault secrets](2) and a failover plan with RTO/RPO targets',
+          'A cost model and a [GCP vs Azure comparison](3) presented to management',
+        ],
+        link: { label: 'Details', href: 'https://www.linkedin.com/in/roy-abdullah/details/projects/', more: 'Read more on LinkedIn' },
+        tech: ['Azure', 'AKS', 'Kubernetes', 'PostgreSQL', 'Key Vault', 'Front Door'],
+        slides: [
+          {
+            type: 'flow', title: 'Production path on Azure',
+            steps: [
+              ['Azure Front Door', 'public entry'],
+              ['Application Gateway', 'WAF'],
+              ['AKS', '7 containers, HPA'],
+              ['PostgreSQL Flexible', 'private endpoint'],
+            ],
+          },
+          {
+            type: 'table', title: 'Design decisions',
+            rows: [
+              ['Staging and UAT', 'Reachable only through Bastion / VPN'],
+              ['Database', 'Zone-redundant HA, 30-day point-in-time backups'],
+              ['Secrets', 'Key Vault through the CSI driver'],
+              ['Scale', 'Sized for 500 web and 2,000+ mobile users'],
+            ],
+          },
+          {
+            type: 'table', title: 'GCP vs Azure, service by service',
+            rows: [
+              ['GKE', 'Azure Kubernetes Service'],
+              ['Cloud SQL', 'PostgreSQL Flexible Server'],
+              ['Load Balancing + Cloud Armor', 'Front Door + Application Gateway'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Two-AZ VPC',
+        url: 'AWS production network',
+        bg: '#FFF4E2', accent: '#B85C00', fg: '#111111', text: '#111111', mesh: '#B85C00',
+        description: 'A production-style AWS network across two Availability Zones, built so nothing private is reachable directly from outside.',
+        listLabel: 'Worked on',
+        bullets: [
+          'A public and a private subnet in [each zone](1)',
+          'An [Application Load Balancer](1) as the only way in, with NAT gateways for outbound updates',
+          'App servers in a private [Auto Scaling group](1) behind a security group',
+          'An [S3 gateway endpoint](2) that keeps storage traffic off the public internet',
+        ],
+        link: { label: 'Details', href: 'https://www.linkedin.com/in/roy-abdullah/details/projects/', more: 'Read more on LinkedIn' },
+        tech: ['AWS', 'Amazon VPC', 'EC2', 'ALB', 'Auto Scaling', 'NAT Gateway', 'IAM'],
+        slides: [
+          {
+            type: 'flow', title: 'Inbound path',
+            steps: [
+              ['Internet', 'users'],
+              ['Load Balancer', 'two Availability Zones'],
+              ['Security group', 'filters traffic'],
+              ['Auto Scaling group', 'private subnets'],
+            ],
+          },
+          {
+            type: 'table', title: 'What each piece is for',
+            rows: [
+              ['Two zones', 'The setup survives one going down'],
+              ['Load balancer', 'Only route for inbound traffic'],
+              ['NAT gateways', 'Outbound updates from private subnets'],
+              ['S3 endpoint', 'Storage without the public internet'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'K8s Rollouts',
+        url: 'github.com/…/Deployment-Strategies',
+        bg: '#EAF0FF', accent: '#326CE5', fg: '#111111', text: '#111111', mesh: '#326CE5',
+        description: 'Four Kubernetes deployment strategies as full manifests you can run locally on KinD.',
+        listLabel: 'Inside the build',
+        bullets: [
+          '[Recreate](1) and zero-downtime [rolling updates](2)',
+          '[Blue-green](1) with two environments side by side',
+          'A [canary](3) split between 4 stable replicas and 1 new one',
+          'NGINX Ingress, ConfigMaps and resource limits in support',
+        ],
+        link: { label: 'View code', href: `${GH}/Kubernetes-Deployment-Strategies` },
+        tech: ['Kubernetes', 'KinD', 'NGINX', 'YAML'],
+        slides: [
+          {
+            type: 'table', title: 'Four ways to ship a new version',
+            rows: [
+              ['Recreate', 'Stop every old pod, then start the new ones'],
+              ['Rolling update', 'Replace pods a few at a time'],
+              ['Blue-green', 'Two environments, then switch traffic'],
+              ['Canary', 'A small share of traffic goes first'],
+            ],
+          },
+          {
+            type: 'term', title: 'rolling-update-deployment/deployment.yml',
+            lines: [
+              ['info', 'replicas: 4'],
+              ['dim', 'strategy:'],
+              ['dim', '  type: RollingUpdate'],
+              ['dim', '  rollingUpdate:'],
+              ['ok', '    maxSurge: 1'],
+              ['ok', '    maxUnavailable: 0'],
+            ],
+          },
+          {
+            type: 'flow', title: 'Canary traffic split',
+            steps: [
+              ['NGINX Ingress', 'one entry point'],
+              ['web-service', 'selector app: web'],
+              ['nginx v1, stable', '4 replicas, about 80%'],
+              ['apache v2, canary', '1 replica, about 20%'],
+            ],
+          },
+        ],
+      },
+      {
         title: 'K8s Voting Monitor',
         url: 'github.com/…/Voting-App-K8s',
         bg: '#DDE8E4', accent: '#4E9478', fg: '#111111', text: '#10211b', mesh: '#244135',
         description: 'A multi-service voting app on a KinD cluster, observed end to end with Prometheus and Grafana.',
         listLabel: 'Worked on',
         bullets: [
-          'Kubernetes [Deployments and Services](1) for the app and its datastores',
-          'A [Helm-managed monitoring stack](1) with node-exporter and kube-state-metrics',
+          'Kubernetes [Deployments, Services and RBAC](1) for the app and its datastores',
+          'A [Helm-managed monitoring stack](1), used to watch killed pods get rescheduled',
           'Grafana views for [network bandwidth](2) per pod',
           'Grafana views for [CPU usage](3) over time',
         ],
@@ -193,6 +347,35 @@
               ['info', 'CPU crosses the target → replicas scale out'],
               ['cmd', 'kubectl delete pod hpa-stress-test -n nginx'],
               ['ok', 'After a 5 minute cooldown, back to baseline'],
+            ],
+          },
+        ],
+      },
+      {
+        title: 'Tasdeeq',
+        url: 'gotruenorth-ai.vercel.app',
+        bg: '#F7F5E6', accent: '#0F7B6C', fg: '#111111', text: '#111111', mesh: '#0F7B6C',
+        description: 'An invoice quality gate that catches the wrong number before it is saved. Built in a team of three for Agent-a-thon by GDGoC FAST NUCES CFD.',
+        listLabel: 'Inside the build',
+        bullets: [
+          '[7 AI agents](2) coordinated by a manager agent',
+          'Flags calculation errors, duplicate bills and [abnormal prices](1)',
+          'Reads English and Urdu invoice photos with Gemma 4',
+          'A [Chrome extension](3) that blocks bad submissions on live web forms',
+        ],
+        link: { label: 'Live site', href: 'https://gotruenorth-ai.vercel.app/' },
+        tech: ['TypeScript', 'Next.js', 'Gemma 4', 'Multi-agent', 'Chrome Extension'],
+        slides: [
+          img('tasdeeq-home', 'Tasdeeq home page: Catch the wrong number before it is saved'),
+          img('tasdeeq-agents', 'Tasdeeq multi-agent dashboard'),
+          {
+            type: 'flow', title: 'From entry to acceptance',
+            steps: [
+              ['Web app or extension', 'invoice or form'],
+              ['Deterministic checks', 'maths and required fields'],
+              ['Gemma 4', 'contextual anomalies'],
+              ['Human review', 'fix or justify'],
+              ['Release', 'SHA-256 seal'],
             ],
           },
         ],
@@ -266,28 +449,80 @@
           },
         ],
       },
+      {
+        title: 'More Builds',
+        url: 'github.com/Roay-Abdullah',
+        bg: '#141414', accent: '#C5FA85', fg: '#ffffff', text: '#ffffff', mesh: '#C5FA85',
+        description: 'Coursework, team projects and automation, from 8088 assembly to EEG statistics.',
+        listLabel: 'A few of them',
+        bullets: [
+          '[Wumpus World and Sudoku](1) solved with logic and constraints',
+          '[NeuroWave](1), EEG data from 82 subjects analysed by a team of five',
+          '[Course registration in C](2) with one POSIX thread per student',
+          '[Linux maintenance and Docker](3) automation',
+        ],
+        link: { label: 'All repos', href: `${GH}?tab=repositories`, more: 'Browse every repository' },
+        tech: ['C', 'C++', 'Assembly', 'Python', 'FastAPI', 'React', 'Shell', 'Docker'],
+        slides: [
+          {
+            type: 'table', title: 'AI and data',
+            rows: [
+              ['Wumpus World', 'Resolution-based agent, FastAPI and React'],
+              ['Sudoku CSP', 'AC-3 and MRV'],
+              ['NeuroWave', 'Markov and regression models in Streamlit'],
+            ],
+          },
+          {
+            type: 'table', title: 'Systems and C++',
+            rows: [
+              ['Course Registration', 'C, POSIX threads, per-course mutexes'],
+              ['Atari Breakout', '8088 Assembly, video memory and BIOS'],
+              ['Legends of Valor', 'C++ RPG with turn-based combat'],
+              ['Student Management', 'C++ console app, role logins'],
+            ],
+          },
+          {
+            type: 'table', title: 'Linux and Docker',
+            rows: [
+              ['Daily maintenance', 'Bash and cron: updates, logs, /etc backups'],
+              ['Two-tier Flask app', 'Flask and MySQL with Docker Compose'],
+            ],
+          },
+        ],
+      },
     ],
 
     experience: {
       heading: 'EXPERIENCE',
       roles: [
-        { role: 'Co-Founder', org: 'Repofolio', when: 'Nov 2026 – Present' },
-        { role: 'DevOps Engineer', org: 'Digitalsofts', when: 'Aug – Sep 2026' },
-        { role: 'Technical Lead', org: 'ACM, Association for Computing Machinery', when: 'Jan – Sep 2026' },
-        { role: 'CyberSecurity Intern', org: 'DevelopersHub Corporation', when: 'Apr – Jun 2026' },
-        { role: 'Logistics Head', org: 'FAST Society of Cybersecurity', when: 'Sep 2025 – May 2026' },
-        { role: 'Operations Co-Head', org: 'TEDxFAST Faisalabad', when: 'Aug – Nov 2025' },
-        { role: 'HR Lead, Hackathon', org: 'GDGoC FAST NUCES CFD · nearly 100 teams', when: 'Mar – May 2025' },
-        { role: 'BS Computer Science', org: 'FAST NUCES · FSc Pre-Engineering, Punjab College (2021 – 23)', when: '2024 – 2028' },
+        { role: 'Co-Founder & CTO', org: 'Repofolio · 60+ developers, 450+ repositories analysed', when: 'Nov 2026 – Present' },
+        { role: 'Vice President', org: 'ACM, FAST NUCES CFD · Technical Lead, Jan – Aug 2026', when: 'Sep 2026 – Present' },
+        { role: 'DevOps Engineer Intern', org: 'Digitalsofts · AKS migration design, Terraform, GitOps', when: 'Aug – Sep 2026' },
+        { role: 'Cybersecurity Intern', org: 'DevelopersHub Corporation · Wireshark, VLANs, Bash', when: 'Apr – Jun 2026' },
       ],
+      volunteering: {
+        heading: 'Volunteering',
+        roles: [
+          { role: 'Logistics Head', org: 'FAST Society of Cybersecurity', when: 'Sep 2025 – Jun 2026' },
+          { role: 'Operations Co-Head', org: 'TEDxFAST Faisalabad · 8 speakers, 350 attendees', when: 'Aug – Dec 2025' },
+          { role: 'HR Lead, Hackathon', org: 'GDGoC FAST NUCES CFD · nearly 100 teams, PKR 1M secured', when: 'Feb – May 2025' },
+        ],
+      },
+      education: {
+        heading: 'Education',
+        roles: [
+          { role: 'BS Computer Science', org: 'FAST NUCES, Faisalabad', when: 'Aug 2024 – Jun 2028' },
+          { role: 'FSc Pre-Engineering', org: 'Punjab College of Science, Faisalabad', when: 'Aug 2021 – May 2023' },
+        ],
+      },
       community:
-        'Mentoring students for 2.5+ years through a tech community I started, with nearly 50 counselled one to one.',
-      skills: ['Linux', 'Python', 'Bash', 'Git', 'Docker', 'Kubernetes', 'GitHub Actions', 'CI/CD', 'AWS', 'GitOps', 'FastAPI', 'n8n'],
-      languages: 'Urdu · Punjabi · English · German (limited) · French (elementary)',
+        'Running a student tech community for 4.5 years across NUST, COMSATS, UET, FAST and UAF. In summer 2026 I took 20+ students through a project-based data analytics roadmap.',
+      skills: ['AWS', 'Azure', 'Docker', 'Kubernetes', 'Helm', 'Terraform', 'GitHub Actions', 'GitOps', 'Prometheus', 'Grafana', 'Nginx', 'Linux', 'Bash', 'Python', 'FastAPI', 'PostgreSQL', 'Redis', 'n8n', 'Wireshark'],
+      languages: 'Urdu and Punjabi (native) · English (professional) · German (limited) · French (elementary)',
     },
 
     contacts: [
-      { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/roay-abdullah/', hint: 'The quickest way to reach me!' },
+      { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/roy-abdullah/', hint: 'The quickest way to reach me!' },
       { id: 'github', label: 'Github', href: GH, hint: 'Where the YAML lives' },
       { id: 'email', label: 'Email', href: 'mailto:royabdullah908@gmail.com', hint: 'Long story? Mail works great too :)' },
     ],

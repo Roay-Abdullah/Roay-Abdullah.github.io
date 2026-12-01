@@ -415,7 +415,7 @@
           css(node, 'filter', blurOf((1 - k) * 8));
         };
         show(xp.head, 0.3);
-        xp.cards.forEach((c, i) => show(c, 0.38 + i * 0.04));
+        xp.cards.forEach((c, i) => show(c, 0.38 + (i / xp.cards.length) * 0.32));
         show(xp.extra, 0.72);
       }
 

@@ -16,6 +16,8 @@
     Shell: ['#3E474A', '#fff'], Python: ['#3776AB', '#fff'], Django: ['#0C4B33', '#fff'], MySQL: ['#00758F', '#fff'], 'C++': ['#00599C', '#fff'],
     WebAssembly: ['#654FF0', '#fff'], Emscripten: ['#111', '#fff'], JavaScript: ['#F7DF1E', '#1a1a1a'], 'HTML Canvas': ['#E34F26', '#fff'],
     Flask: ['#111', '#fff'], Oracle: ['#C74634', '#fff'], 'PL/SQL': ['#8a2f23', '#fff'], HTML: ['#E34F26', '#fff'], Tkinter: ['#0078D4', '#fff'],
+    'CI/CD': ['#1F3FBF', '#fff'], Azure: ['#0078D4', '#fff'], AKS: ['#326CE5', '#fff'], 'Amazon VPC': ['#8C4FFF', '#fff'], EC2: ['#D45B07', '#fff'],
+    'Next.js': ['#111', '#fff'], 'Gemma 4': ['#1A73E8', '#fff'], FastAPI: ['#009688', '#fff'], C: ['#5C6BC0', '#fff'],
   };
 
   const externalAttrs = (href) => (href.startsWith('mailto:') ? { href } : { href, target: '_blank', rel: 'noopener noreferrer' });
@@ -193,7 +195,7 @@
       el('p', { class: 'p-desc' }, p.description),
       el('p', { class: 'p-label' }, p.listLabel),
       el('ul', {}, p.bullets.map((b) => bullet(b, view.jump))),
-      el('a', { class: 'p-more', ...externalAttrs(p.link.href) }, p.link.label === 'Live site' ? 'Open the live site' : 'Read the code on GitHub'));
+      el('a', { class: 'p-more', ...externalAttrs(p.link.href) }, p.link.more || (p.link.label === 'Live site' ? 'Open the live site' : 'Read the code on GitHub')));
     const tags = p.tech.map((t) => {
       const [bg, fg] = TECH[t] || ['#2a2a2a', '#fff'];
       return el('span', { class: 'tag', style: { background: bg, color: fg } }, t);
@@ -217,14 +219,22 @@
   /* ---------- Experience ---------- */
   function experience() {
     const x = data.experience;
-    const cards = x.roles.map((r) => el('li', { class: 'xp-card' },
+    const cardsOf = (roles) => roles.map((r) => el('li', { class: 'xp-card' },
       el('small', {}, r.when), el('strong', {}, r.role), el('span', {}, r.org)));
+    const work = cardsOf(x.roles);
+    const groups = [x.volunteering, x.education].map((g) => {
+      const label = el('h3', {}, g.heading);
+      const items = cardsOf(g.roles);
+      return { items: [label, ...items], node: el('section', { class: 'xp-group', style: { '--n': items.length } }, label, el('ol', {}, items)) };
+    });
+    const cards = [...work, ...groups.flatMap((g) => g.items)];
     const extra = el('div', { class: 'xp-extra' },
       el('p', { class: 'xp-community' }, x.community),
       el('div', { class: 'xp-skills' }, x.skills.map((s) => el('span', {}, s))),
       el('p', { class: 'xp-langs' }, x.languages));
     const head = el('h2', {}, x.heading);
-    const node = el('div', { class: 'xp' }, el('div', { class: 'xp-inner' }, head, el('ol', {}, cards), extra));
+    const node = el('div', { class: 'xp' }, el('div', { class: 'xp-inner' }, head, el('ol', {}, work),
+      el('div', { class: 'xp-groups' }, groups.map((g) => g.node)), extra));
     return { node, head, cards, extra };
   }
 
